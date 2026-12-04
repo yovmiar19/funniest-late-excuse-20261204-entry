@@ -26,6 +26,11 @@ def main() -> int:
     if LINE.count(".") != 1 or not LINE.endswith("."):
         print("entry must be exactly one sentence", file=sys.stderr)
         return 1
+    # A single sentence means no line breaks and no leading/trailing
+    # whitespace: the judge reads the file exactly as submitted.
+    if "\n" in LINE or "\r" in LINE or LINE != LINE.strip():
+        print("entry must be one clean line", file=sys.stderr)
+        return 1
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
